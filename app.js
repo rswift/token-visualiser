@@ -156,19 +156,40 @@ function renderSummary(enc, meta) {
     .map((c) => `<div class="card" data-help="${escapeHtml(c.help)}"><div class="value">${c.value}</div><div class="label">${c.label}</div></div>`)
     .join("");
 
-  // Live help box: update on hover over any metric card.
+  // Live help box: update on hover over any metric card (mouse).
   document.querySelectorAll("#summary .card").forEach((card) => {
     card.addEventListener("mouseenter", () => {
-      el("helpBoxTitle").textContent = card.querySelector(".label").textContent;
-      // textContent, not innerHTML: the help text contains literal <s>, </s>, [UNK],
-      // which must render as text, not be parsed as HTML tags.
-      el("helpBoxText").textContent = card.dataset.help;
+      showHelp(card);
     });
     card.addEventListener("mouseleave", () => {
-      el("helpBoxTitle").textContent = "Hover a metric above";
-      el("helpBoxText").textContent = "Pick one of the cards above to learn what it means and why it matters.";
+      hideHelp();
+    });
+    // Touch devices have no hover, so a tap shows the help. Tapping the help
+    // box itself (below) hides it again.
+    card.addEventListener("click", () => {
+      showHelp(card);
     });
   });
+
+  // Tapping the help box on touch dismisses it.
+  const helpBox = el("helpBox");
+  helpBox.addEventListener("click", () => {
+    hideHelp();
+  });
+}
+
+function showHelp(card) {
+  el("helpBoxTitle").textContent = card.querySelector(".label").textContent;
+  // textContent, not innerHTML: the help text contains literal <s>, </s>, [UNK],
+  // which must render as text, not be parsed as HTML tags.
+  el("helpBoxText").textContent = card.dataset.help;
+  el("helpBox").classList.add("help-box--open");
+}
+
+function hideHelp() {
+  el("helpBoxTitle").textContent = "Hover a metric above";
+  el("helpBoxText").textContent = "Pick one of the cards above to learn what it means and why it matters.";
+  el("helpBox").classList.remove("help-box--open");
 }
 
 // Colour a token by its character length.

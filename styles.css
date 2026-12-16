@@ -307,6 +307,10 @@ button.secondary {
   line-height: 1.55;
   color: var(--muted);
 }
+.help-box--open {
+  background: rgba(144, 238, 214, 0.08);
+  border-color: var(--accent);
+}
 
 /* ---- Section headings ---- */
 h2.section {
@@ -559,6 +563,16 @@ footer code {
 .disclaimer {
   margin-top: 14px;
   opacity: 0.7;
+}
+.disclaimer a {
+  color: #eafaf4;
+  text-decoration: none;
+}
+.disclaimer a:hover {
+  text-decoration: underline;
+}
+.disclaimer a:visited {
+  color: #eafaf4;
 }
 
 
